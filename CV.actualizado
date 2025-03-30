@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Corvera Yazmín Guadalupe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: #F0FFF0;
+            color: white;
+        }
+        #profile-img {
+            display: block;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        section {
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #006400;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 10px;
+            background: #F0FFF0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Curriculum Vitae</h1>
+    <h2>Corvera Yazmín Guadalupe</h2>
+</header>
+
+<section>
+    <img id="profile-img" src="fotito.jpg" alt="Foto de Perfil" width="150">
+    <h1>Ingeniería en Sistemas de la Información</h1>
+    <p></strong> Cuento con experiencia en desarrollo de software, bases de datos y redes. 
+        Apasionada por la tecnología y la resolución de problemas mediante la programación 
+        y el uso de metodologías ágiles.</p>
+</section>
+
+<section>
+    <h3>Estudios Alcanzados</h3>
+    <ul>
+        <li><strong>Universidad Tecnológica Nacional:</strong> Ingeniería en Sistemas de la Información</li>
+        <li><strong>Colegio FASTA Villa Eucarística:</strong> Título Secundario</li>
+    </ul>
+</section>
+
+<section>
+    <h3>Capacidades</h3>
+    <ul>
+        <li>Versatilidad</li>
+        <li>Creatividad</li>
+        <li>Trabajo en equipo</li>
+        <li>Organización</li>
+    </ul>
+</section>
+
+<section>
+    <h3>Información de Contacto</h3>
+    <ul>
+        <li><strong>Teléfono:</strong> +54 3512314761</li>
+        <li><strong>Email:</strong> 402241@sistemas.frc.utn.edu.ar</li>
+        <li><strong>Ubicación:</strong> Córdoba, Argentina</li>
+    </ul>
+</section>
+
+<footer>
+    <p>Gracias por tu interés. ¡No dudes en contactarme!</p>
+</footer>
+
+</body>
+</html>
