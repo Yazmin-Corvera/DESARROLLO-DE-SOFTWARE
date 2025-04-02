@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tiendas Pav</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+  integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+</head>
+<div class="container">
+	<header>
+		<div class="p-5 mb-4 bg-light rounded-3">
+			<h1>Tiendas DDS</h1>
+			<h2>Artículos</h2>
+		</div>
+	</header>
+<!-- Modal de Confirmación -->
+<div class="modal fade" id="modalConfirmacion" tabindex="-1"
+aria-labelledby="modalConfirmacionLabel" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="modalConfirmacionLabel">Confirmar</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"
+aria-label="Close"></button>
+</div>
+<div class="modal-body">
+¿Desea agregar este artículo al carrito?
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+<button type="button" class="btn btn-primary">Confirmar</button>
+</div>
+</div>
+</div>
+</div>
+<body>
+	<div class="row"> 
+		<div class="col-sm-3"> 
+		<div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist"
+		aria-orientation="vertical">
+		<a class="nav-link active" id="v-pills-articulos-tab" data-bs-toggle="pill"
+		href="#v-pills-articulos" role="tab" aria-controls="v-pills-articulos"
+		aria-selected="true">Artículos</a>
+		<a class="nav-link" id="v-pills-compra-tab" data-bs-toggle="pill"
+		href="#v-pills-compra" role="tab" aria-controls="v-pills-compra" aria-selected="false">Mi
+		Compra</a>
+		<a class="nav-link" id="v-pills-sucursales-tab" data-bs-toggle="pill"
+		href="#v-pills-sucursales" role="tab" aria-controls="v-pills-sucursales"
+		aria-selected="false">Sucursales</a>
+		</div>
+		</div>
+		<div class="col-sm-9"> 
+			<div class="tab-content" id="v-pills-tabContent">
+			<div class="tab-pane fade show active" id="v-pills-articulos" role="tabpanel"
+			aria-labelledby="v-pills-articulos-tab">
+			<!-- Aquí irá el contenido de los artículos (Paso 3) -->
+			<form>
+				<div class="row g-3 align-items-center mb-4">
+				<div class="col-auto">
+				<label for="categorias" class="col-form-label">Categoría</label>
+				</div>
+				<div class="col">
+				<select id="categorias" class="form-select">
+				<option value="1">Electrodomésticos</option>
+				<option value="2">Audio</option>
+				<option value="3">Jardín</option>
+				</select>
+				</div>
+				<div class="col-auto">
+				<button type="submit" class="btn btn-primary">Buscar</button>
+				</div>
+				</div>
+			</form>
+			<div class="row"> <!-- Fila principal para los artículos -->
+				<!-- Artículo 1 -->
+				<div class="col-sm-6 col-xl-4 mt-4"> <!-- Columna para cada artículo (responsive) -->
+				<div class="row g-0"> <!-- Fila interna sin gutter para imagen y texto -->
+				<div class="col-4">
+				<img src="imagenes/art01.jpg" class="img-fluid rounded-start" alt="Artículo
+				1">
+				</div>
+				<div class="col-8">
+				<div class="ps-2">
+				<div class="col-12">
+				<strong><small>Artículo 1</small></strong>
+				</div>
+				<div class="col-12">
+				<small>Precio: $32.99</small>
+				</div>
+				<div class="col-12">
+				<small>Cantidad: 12</small>
+				</div>
+				<div class="col-12 mt-1">
+				<button type="button" class="btn btn-primary btn-sm"
+				data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+				<i class="fa-solid fa-shopping-cart"></i> Comprar
+				</button>
+				</div>
+				</div>
+				</div>
+				</div>
+				</div>
+			    <!-- Artículo 2 -->
+    <div class="col-sm-6 col-xl-4 mt-4">
+        <div class="row g-0">
+            <div class="col-4">
+                <img src="imagenes/art02.jpg" class="img-fluid rounded-start" alt="Artículo 2">
+            </div>
+            <div class="col-8">
+                <div class="ps-2">
+                    <div class="col-12">
+                        <strong><small>Artículo 2</small></strong>
+                    </div>
+                    <div class="col-12">
+                        <small>Precio: $26.99</small>
+                    </div>
+                    <div class="col-12">
+                        <small>Cantidad: 17</small>
+                    </div>
+                    <div class="col-12 mt-1">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+                            <i class="fa-solid fa-shopping-cart"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artículo 3 -->
+    <div class="col-sm-6 col-xl-4 mt-4">
+        <div class="row g-0">
+            <div class="col-4">
+                <img src="imagenes/art05.jpg" class="img-fluid rounded-start" alt="Artículo 3">
+            </div>
+            <div class="col-8">
+                <div class="ps-2">
+                    <div class="col-12">
+                        <strong><small>Artículo 3</small></strong>
+                    </div>
+                    <div class="col-12">
+                        <small>Precio: $124.99</small>
+                    </div>
+                    <div class="col-12">
+                        <small>Cantidad: 14</small>
+                    </div>
+                    <div class="col-12 mt-1">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+                            <i class="fa-solid fa-shopping-cart"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artículo 4 -->
+    <div class="col-sm-6 col-xl-4 mt-4">
+        <div class="row g-0">
+            <div class="col-4">
+                <img src="imagenes/art06.jpg" class="img-fluid rounded-start" alt="Artículo 4">
+            </div>
+            <div class="col-8">
+                <div class="ps-2">
+                    <div class="col-12">
+                        <strong><small>Artículo 4</small></strong>
+                    </div>
+                    <div class="col-12">
+                        <small>Precio: $17.00</small>
+                    </div>
+                    <div class="col-12">
+                        <small>Cantidad: 98</small>
+                    </div>
+                    <div class="col-12 mt-1">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+                            <i class="fa-solid fa-shopping-cart"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artículo 5 -->
+    <div class="col-sm-6 col-xl-4 mt-4">
+        <div class="row g-0">
+            <div class="col-4">
+                <img src="imagenes/art07.jpg" class="img-fluid rounded-start" alt="Artículo 5">
+            </div>
+            <div class="col-8">
+                <div class="ps-2">
+                    <div class="col-12">
+                        <strong><small>Artículo 5</small></strong>
+                    </div>
+                    <div class="col-12">
+                        <small>Precio: $12.99</small>
+                    </div>
+                    <div class="col-12">
+                        <small>Cantidad: 115</small>
+                    </div>
+                    <div class="col-12 mt-1">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+                            <i class="fa-solid fa-shopping-cart"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artículo 6 -->
+    <div class="col-sm-6 col-xl-4 mt-4">
+        <div class="row g-0">
+            <div class="col-4">
+                <img src="imagenes/art08.jpg" class="img-fluid rounded-start" alt="Artículo 6">
+            </div>
+            <div class="col-8">
+                <div class="ps-2">
+                    <div class="col-12">
+                        <strong><small>Artículo 6</small></strong>
+                    </div>
+                    <div class="col-12">
+                        <small>Precio: $33.99</small>
+                    </div>
+                    <div class="col-12">
+                        <small>Cantidad: 17</small>
+                    </div>
+                    <div class="col-12 mt-1">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConfirmacion">
+                            <i class="fa-solid fa-shopping-cart"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- Cierra la fila principal de 	
+
+
+				<! -- Repite el bloque anterior para los Artículos 2, 3, 4, 5, 6 (¡Modifica la información
+				de cada artículo!) -->
+				<!-- ... (Código similar para Artículo 2, 3, 4, 5, 6) ... -->
+				</div> <!-- Cierra la fila principal de artículos -->
+					
+		</div>
+			<div class="tab-pane fade" id="v-pills-compra" role="tabpanel"
+			aria-labelledby="v-pills-compra-tab">
+			Contenido de Mi Compra aquí...
+			</div>
+			<div class="tab-pane fade" id="v-pills-sucursales" role="tabpanel"
+			aria-labelledby="v-pills-sucursales-tab">
+			Contenido de Sucursales aquí...
+			</div>
+			</div>
+			</div>
+			</div> 
+	
+	<footer>
+		<div class="footer mt-1 py-2 text-center border-top">
+			Copyright © UTN - Desarrollo De Software
+		</div>
+	</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+</body>
+</html>

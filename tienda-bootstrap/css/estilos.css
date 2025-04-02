@@ -1,0 +1,24 @@
+/* Cambiar el color de fondo del encabezado (clase .bg-light de Bootstrap) */
+.bg-light {
+    background-color: #f8f9fa !important; /* Un gris muy claro, diferente al blanco puro */
+    }
+    /* Estilizar los botones primarios (clase .btn-primary de Bootstrap) */
+    .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    font-weight: bold; /* Texto en negrita */
+    }
+    .btn-primary:hover { /* Estilo al pasar el mouse por encima */
+    background-color: #0056b3;
+    border-color: #0056b3;
+    }
+    
+    /* Cambiar el color del título principal (h1) */
+h1 {
+    color: #FF69B4; /* Rosa brillante */
+  }
+  
+  /* Cambiar el color del subtítulo (h2) */
+  h2 {
+    color: #007BFF; /* Azul Bootstrap */
+  }
