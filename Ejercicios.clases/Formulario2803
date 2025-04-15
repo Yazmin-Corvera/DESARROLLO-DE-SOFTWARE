@@ -82,7 +82,7 @@
                 <tr></tr>
                 <tr>
                     <td><label for="ComprobanteIngresos">Comprobante de Ingresos</label></td>
-                    <td><input type="file" name="ComprobanteIngresos" id="ComprobanteIngresos" accept="image/*" /></td>
+                    <td><input type="file" name="ComprobanteIngresos" id="ComprobanteIngresos" accept="image/*"/></td>
                 </tr>
 
                     <td><label>Comida preferida</label></td>
@@ -124,8 +124,7 @@
                                checked                                
                                onclick="
                                document.getElementById('divDomicilio').style.display =
-                               (this.checked  ? 'block' : 'none')
-                               " />
+                               (this.checked  ? 'block' : 'none')" />
                         <label for="TieneCasaPropia">Tiene Casa Propia</label>
                     </td>
                 </tr>
