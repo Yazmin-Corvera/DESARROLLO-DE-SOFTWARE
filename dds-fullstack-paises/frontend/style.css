@@ -1,0 +1,10 @@
+.country-flag {
+    width: 50px; /* Ajusta el tamaño de la bandera */
+    height: auto;
+    margin-right: 10px;
+    border: 1px solid #ccc; /* Un pequeño borde para que se vea la forma */
+    }
+/*.country-card {
+    /* Estilos adicionales para las tarjetas si es necesario */
+
+    
