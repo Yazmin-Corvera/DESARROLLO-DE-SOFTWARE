@@ -1,0 +1,15 @@
+/* Centrar el formulario */
+#patientFormContainer {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+/* Mensaje de "No se encontraron pacientes" */
+#no-patients-message {
+    text-align: center;
+    font-size: 1.2em;
+    color: #888;
+}
