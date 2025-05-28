@@ -165,7 +165,7 @@ router.delete("/api/articulos/:id", async (req, res) => {
   let bajaFisica = false;
 
   if (bajaFisica) {
-    // baja fisica
+    // esta es baja fisica
     let filasBorradas = await articulos.destroy({
       where: { IdArticulo: req.params.id },
     });
