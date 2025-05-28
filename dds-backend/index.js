@@ -29,7 +29,7 @@ const articulosRouter = require("./routes/articulos");
 app.use(articulosRouter);
 
 
-// configurar servidor
+// configurar servidor (ejemplo)
 const cors = require("cors");
 app.use(
   cors({
