@@ -28,6 +28,12 @@ app.use(categoriasRouter);
 const articulosRouter = require("./routes/articulos");
 app.use(articulosRouter);
 
+// vincula seguridadRouter y usuarioRouter a la ruta 
+const seguridadRouter = require("./routes/seguridad");
+app.use(seguridadRouter);
+const usuariosRouter = require("./routes/usuarios");
+app.use(usuariosRouter);
+
 
 // configurar servidor (ejemplo)
 const cors = require("cors");
