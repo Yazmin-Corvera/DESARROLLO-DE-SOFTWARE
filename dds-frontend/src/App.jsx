@@ -5,6 +5,9 @@ import {Menu} from "./components/Menu";
 import { Footer } from "./components/Footer";
 import { Inicio } from "./components/Inicio";
 import { Categorias } from "./components/Categorias";
+import { Articulos } from "./components/articulos/Articulos";
+
+
 function App() {
   return (
     <>
@@ -18,6 +21,7 @@ function App() {
                 element={<Categorias />}
               />
               <Route path="*" element={<Navigate to="/inicio" replace />} />
+              <Route path="/articulos" element={<Articulos/>} />
             </Routes>
           </div>
           <Footer />
