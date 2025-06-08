@@ -19,7 +19,17 @@ router.get('/api/usuarios',
       }
 
       const items = await usuarios.findAll();
-      res.json(items);
+      //CAMBIO: mapeo para que me devuelva el objeto usuario y no el nombre
+      // de usuario, porque en la base de datos se llama Nombre
+      const resultado = items.map(item => ({
+      IdUsuario: item.IdUsuario,
+      Usuario: item.Nombre, // <-- usa Nombre, no Usuario
+      Clave: item.Clave,
+      Rol: item.Rol
+    }));
+  
+      res.json(resultado);
+
     } catch (error) {
       console.error(error);
       res.status(500).json({ error: 'Error al obtener los usuarios' });

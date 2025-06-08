@@ -10,6 +10,10 @@ app.get("/", (req, res) => {
   res.send("Backend inicial dds-backend!");
 });
 
+app.get("/_isalive", (req, res) => {
+  res.status(200).send(`Ejecutandose desde: ${app.locals.fechaInicio}`);
+});
+
 
 // levantar servidor
 const port = 3000;
@@ -43,10 +47,19 @@ app.use(
   })
 );
 
-inicializarBase().then(() => {
-  app.listen(port, () => {
+if (require.main === module) {   // si no es llamado por otro módulo, es decir, si es el módulo principal -> levantamos el servidor
+  inicializarBase().then(() => {
+   app.listen(port, () => {
     console.log(`sitio escuchando en el puerto ${port}`);
+    });
   });
+}
+
+app.use((req, res) => {
+  res.status(404).send("No encontrada!");
 });
+
+module.exports = app; // para testing
+
 
 

@@ -50,9 +50,11 @@ return u.usuario === usuario && u.clave === clave;
       message: "Bienvenido " + user.usuario + " (rol: " + user.rol + ")",
     });
   } else {
-    res.json({ message: "usuario or clave incorrecto" });
+    res.status(401).json({ message: "Usuario o clave incorrectos" });
   }
 });
+
+
 router.post("/api/logout", (req, res) => {
   // #swagger.tags = ['Seguridad']
   // #swagger.summary = 'Logout: invalida el refresh token (no invalida el token actual!!!)'
