@@ -5,7 +5,7 @@ const usuarioJefe = { usuario: "admin", clave: "123" };
 const usuarioEmpleado = { usuario: "juan", clave: "123" };
 
 
-describe("POST /api/login admin", function () {
+describde("POST /api/login admin", function () {
   it("Devolveria error de autenticacion, porque tiene clave errónea", async function () {
     const res = await request(app)
       .post("/api/login")
