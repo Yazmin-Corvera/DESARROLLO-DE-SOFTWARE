@@ -7,6 +7,8 @@ import { articulosService } from "../../services/articulos.service";
 //import { categoriasMockService as categoriasService } from "../../services/categorias-mock.service";
 import { categoriasService } from "../../services/categorias.service";
 
+import modalDialogService from "../../services/modalDialog.service";
+
 
 function Articulos() {
   const TituloAccionABMC = {
@@ -39,25 +41,29 @@ function Articulos() {
   }, []);
 
     async function Buscar(_pagina) {
-        if (_pagina && _pagina !== Pagina) {
+      if (_pagina && _pagina !== Pagina) {
         setPagina(_pagina);
-        }
-        // OJO Pagina (y cualquier estado...) se actualiza para el proximo render, para buscar usamos el parametro _pagina
-        else {
+      }
+      // OJO Pagina (y cualquier estado...) se actualiza para el proximo render, para buscar usamos el parametro _pagina
+      else {
         _pagina = Pagina;
-        }
+      }
+      modalDialogService.BloquearPantalla(true);
+      const data = await articulosService.Buscar(Nombre, Activo, _pagina);
+      modalDialogService.BloquearPantalla(false);
 
-        const data = await articulosService.Buscar(Nombre, Activo, _pagina);
-        setItems(data.Items);
-        setRegistrosTotal(data.RegistrosTotal);
+    setItems(data.Items);
+      setRegistrosTotal(data.RegistrosTotal);
 
-        //generar array de las páginas para mostrar en select del paginador
-        const arrPaginas = [];
-        for (let i = 1; i <= Math.ceil(data.RegistrosTotal / 10); i++) {
+
+      //generar array de las paginas para mostrar en select del paginador
+      const arrPaginas = [];
+      for (let i = 1; i <= Math.ceil(data.RegistrosTotal / 10); i++) {
         arrPaginas.push(i);
-        }
-        setPaginas(arrPaginas);
+      }
+      setPaginas(arrPaginas);
     }
+
 
     async function BuscarPorId(item, accionABMC) {
         const data = await articulosService.BuscarPorId(item);
@@ -69,9 +75,10 @@ function Articulos() {
   function Consultar(item) {
     BuscarPorId(item, "C"); // paso la accionABMC pq es asincrono la busqueda y luego de ejecutarse quiero cambiar el estado accionABMC
   }
+
   function Modificar(item) {
     if (!item.Activo) {
-      alert("No puede modificarse un registro Inactivo.");
+      modalDialogService.Alert("No puede modificarse un registro Inactivo.");
       return;
     }
     BuscarPorId(item, "M"); // paso la accionABMC pq es asincrono la busqueda y luego de ejecutarse quiero cambiar el estado accionABMC
@@ -89,7 +96,8 @@ function Articulos() {
         FechaAlta: moment(new Date()).format("YYYY-MM-DD"),
         Activo: true,
       });
-    alert("preparando el Alta...");
+    // alert("preparando el Alta...");
+
   }
 
 
@@ -99,16 +107,19 @@ function Articulos() {
   }
 
     async function ActivarDesactivar(item) {
-        const resp = window.confirm(
-            "Está seguro que quiere " +
+        modalDialogService.Confirm(
+            "Esta seguro que quiere " +
             (item.Activo ? "desactivar" : "activar") +
-            " el registro?"
-    );
-        if (resp) {
+            " el registro?",
+          undefined,
+          undefined,
+          undefined,
+          async () => {
             await articulosService.ActivarDesactivar(item);
             await Buscar();
+          }
+        );
         }
-    }
 
 
     async function Grabar(item) {
@@ -126,11 +137,12 @@ function Articulos() {
     Volver();
 
     setTimeout(() => {
-        alert(
-        "Registro " +
+         modalDialogService.Alert(
+          "Registro " +
             (AccionABMC === "A" ? "agregado" : "modificado") +
             " correctamente."
         );
+       // modalDialogService.Alert("No puede modificarse un registro Inactivo.");
     }, 0);
     }
 
